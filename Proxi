@@ -1,0 +1,24 @@
+-- ProximityPrompt FORÇADO (sempre instantâneo)
+
+local w = workspace
+
+local function fix(prompt)
+    if prompt:IsA("ProximityPrompt") then
+        prompt.HoldDuration = 0
+
+        -- trava o valor
+        prompt:GetPropertyChangedSignal("HoldDuration"):Connect(function()
+            if prompt.HoldDuration ~= 0 then
+                prompt.HoldDuration = 0
+            end
+        end)
+    end
+end
+
+-- existentes
+for _, v in ipairs(w:GetDescendants()) do
+    fix(v)
+end
+
+-- novos
+w.DescendantAdded:Connect(fix)
